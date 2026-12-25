@@ -1,0 +1,19 @@
+{
+  "run_id": "ed4fc76b85af403da0cb5a9992ea597f",
+  "started_at": "2026-12-25T03:29:43.804253+00:00",
+  "finished_at": "2026-12-25T03:29:44.337208+00:00",
+  "results": [
+    {
+      "source": "patient_quebec",
+      "type": "api",
+      "status": "success",
+      "path": "data\\patient_quebec\\2026-12-25\\032944_f7893497.json",
+      "count": 1,
+      "metadata": {
+        "pages": 1
+      }
+    }
+  ],
+  "success": 1,
+  "failed": 0
+}
