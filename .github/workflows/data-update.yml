@@ -28,8 +28,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p data
-          git add data/
+          mkdir -p sortie
+          git add sortie/
 
           if ! git diff --cached --quiet; then
             git commit -m "Ajout automatique des fichiers"
