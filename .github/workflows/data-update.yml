@@ -22,7 +22,7 @@ jobs:
       - name: Exécuter le traitement des fichiers data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python kafka/fileReadWrite.py "Fichier ajouté"
+        run: python kafka/fileReadWrite.py "Fichier ajouté XXXX"
       # 4. Enregistrer les fichiers dans GitHub
       - name: Commit and push files
         run: |
@@ -32,6 +32,6 @@ jobs:
           git add data/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Ajout automatique des fichiers XXXX"
+            git commit -m "Ajout automatique des fichiers"
             git push
           fi
