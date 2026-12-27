@@ -5,7 +5,7 @@ import sys
 
 param1 = ""
 if len(sys.argv) >= 1:
-    param1 = sys.argv[1]
+    param1 = sys.argv[0]
 
 def writeFile(text : str="")->None:
     fichier = Path("..") / f"data/sortie-{datetime.now(timezone.utc).strftime("%Y-%m-%d")}.txt"
