@@ -1,18 +1,38 @@
 import json
+import os
 import time
+import sys
 from datetime import datetime, timezone
 from confluent_kafka import Producer
 
+from kafka import create_topics
+
+fichier_ajoute = ""
+if len(sys.argv) >= 2:
+    param1 = sys.argv[1]
+
 TOPIC_NAME = "urgences.raw"
 
+create_topics.create_topic(TOPIC_NAME, "localhost:9092")
+
+# --------------------------------------------------
+# 1. Configuration du Producer
+# --------------------------------------------------
 conf = {
     "bootstrap.servers": "localhost:9092",
-    "client.id": "urgences-producer",
+    "client.id": "urgences-json",
+    # Attendre la confirmation des réplicas ISR
+    "acks": "all",
+    # Activer l'idempotence du Producer
+    "enable.idempotence": True
 }
 
+# Création du Producer
 producer = Producer(conf)
 
-
+# --------------------------------------------------
+# 2. Fonction appelée après l'envoi du message
+# --------------------------------------------------
 def delivery_callback(err, msg):
     if err is not None:
         print(f"[ERREUR] Envoi échoué : {err}")
@@ -22,17 +42,15 @@ def delivery_callback(err, msg):
             f"[partition={msg.partition()}, offset={msg.offset()}]"
         )
 
-
-def publish_emergency_event(hopital_id: str, taux_occupation: float) -> None:
+def publish_emergency_event(filename:str, filePath: str) -> None:
     payload = {
-        "hopital_id": hopital_id,
-        "taux_occupation": taux_occupation,
+        "file_path": filePath,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
     }
 
     producer.produce(
         topic=TOPIC_NAME,
-        key=hopital_id.encode("utf-8"),  # même clé -> même partition (ordre conservé par hôpital)
+        key=filename.encode("utf-8"),  # même clé -> même partition (ordre conservé par hôpital)
         value=json.dumps(payload).encode("utf-8"),
         callback=delivery_callback,
     )
@@ -41,15 +59,7 @@ def publish_emergency_event(hopital_id: str, taux_occupation: float) -> None:
 
 
 if __name__ == "__main__":
-    exemples = [
-        ("CHUM", 118.5),
-        ("CUSM", 104.0),
-        ("CHUL", 96.2),
-    ]
-
-    for hopital, taux in exemples:
-        publish_emergency_event(hopital, taux)
-        time.sleep(0.5)
-
+    filename = os.path.basename(fichier_ajoute)
+    publish_emergency_event(filename, fichier_ajoute)
     # Attend que tous les messages soient réellement envoyés avant de quitter
     producer.flush()

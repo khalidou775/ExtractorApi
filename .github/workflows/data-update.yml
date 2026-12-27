@@ -52,7 +52,7 @@ jobs:
           while IFS= read -r file; do
             [ -z "$file" ] && continue
             echo "Traitement de : $file"
-            python kafka/fileReadWrite.py "$file"
+            python kafka/sendMsgKafka.py "$file"
           done <<< "${{ steps.changes.outputs.files }}"
 
       # 4. Enregistrer les fichiers dans GitHub

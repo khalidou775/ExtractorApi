@@ -10,7 +10,7 @@ import pandas as pd
 class LocalStorage:
     """Persiste les données dans source/YYYY-MM-DD avec écriture atomique."""
     def directory(self, root: str, source: str) -> Path:
-        folder = Path(root) / source / datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        folder = Path(root) / source
         folder.mkdir(parents=True, exist_ok=True)
         return folder
 

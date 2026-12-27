@@ -1,34 +1,25 @@
 from confluent_kafka.admin import AdminClient, NewTopic
 
-# Adresse des Brokers du cluster
-config = {
-    "bootstrap.servers": (
-        "localhost:19092,"
-        "localhost:29092,"
-        "localhost:39092"
-    )
-}
+def create_topic(topic_name:str, server:str):
+    admin_client = AdminClient({
+        "bootstrap.servers": server
+    })
+    # Vérifier si le topic existe
+    topics = admin_client.list_topics(timeout=10).topics
+    if topic_name not in topics:
+        topic = NewTopic(
+            topic=topic_name,
+            num_partitions=3,
+            replication_factor=2
+        )
+        futures = admin_client.create_topics([topic])
+        for topic, future in futures.items():
+            try:
+                future.result()
+                print(f"Topic '{topic}' créé avec succès.")
 
-TOPIC_NAME = "urgences.raw"
+            except Exception as e:
+                print(f"Erreur lors de la création du topic : {e}")
 
-# Création du client d'administration
-admin = AdminClient(config)
-
-# Définition du Topic
-topic = NewTopic(
-    topic=TOPIC_NAME,
-    num_partitions=3,
-    replication_factor=3
-)
-
-# Demande de création
-futures = admin.create_topics([topic])
-
-# Vérifier le résultat
-for topic_name, future in futures.items():
-    try:
-        future.result()
-        print(f"Topic {topic_name} créé avec succès.")
-
-    except Exception as e:
-        print(f"Erreur : {e}")
+    else:
+        print(f"Le topic '{topic_name}' existe déjà.")

@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import sys
 
-param1 = ""
+fichier_ajoute = ""
 if len(sys.argv) >= 2:
     param1 = sys.argv[1]
 
@@ -17,5 +17,5 @@ def writeFile(text : str="")->None:
 
 
 if __name__ == '__main__':
-    print(f"param 1 == {param1}")
-    writeFile(param1)
+    print(f"param 1 == {fichier_ajoute}")
+    writeFile(fichier_ajoute)
