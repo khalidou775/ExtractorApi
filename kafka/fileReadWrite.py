@@ -8,7 +8,7 @@ if len(sys.argv) >= 2:
     param1 = sys.argv[1]
 
 def writeFile(text : str="")->None:
-    fichier = Path("..") / f"/sortie-{datetime.now(timezone.utc).strftime("%Y-%m-%d")}.txt"
+    fichier = Path("..") / f"sortie/sortie-{datetime.now(timezone.utc).strftime("%Y-%m-%d")}.txt"
     fichier.parent.mkdir(parents=True, exist_ok=True)  # crée "data" si absent
     if text == "": text = f"{datetime.now(timezone.utc).strftime("%H:%M:%S")}"
     with fichier.open("a", encoding="utf-8") as fout:
