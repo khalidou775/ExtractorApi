@@ -4,16 +4,17 @@ from datetime import datetime, timezone
 import sys
 
 param1 = ""
-if len(sys.argv) >= 1:
-    param1 = sys.argv[0]
+if len(sys.argv) >= 2:
+    param1 = sys.argv[1]
 
 def writeFile(text : str="")->None:
     fichier = Path("..") / f"data/sortie-{datetime.now(timezone.utc).strftime("%Y-%m-%d")}.txt"
     fichier.parent.mkdir(parents=True, exist_ok=True)  # crée "data" si absent
-    if text != "": text = f"{datetime.now(timezone.utc).strftime("%H:%M:%S")}"
+    if text == "": text = f"{datetime.now(timezone.utc).strftime("%H:%M:%S")}"
     with fichier.open("a", encoding="utf-8") as fout:
         fout.write(f"Nouvelle ligne {text} \n")
 
 
 if __name__ == '__main__':
+    print(f"param 1 == {param1}")
     writeFile(param1)
