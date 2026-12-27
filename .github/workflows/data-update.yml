@@ -7,22 +7,54 @@ on:
     paths:
       - "data/**"
 
+permissions:
+  contents: write
+
 jobs:
   process-data:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Installer Python et dépendances
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
 
+      - name: Détecter les fichiers ajoutés ou modifiés dans data/
+        id: changes
+        run: |
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git diff-tree --no-commit-id --name-only -r --diff-filter=AM "$AFTER" -- data/)
+          else
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- data/)
+          fi
+
+          echo "Fichiers détectés :"
+          echo "$FILES"
+
+          {
+            echo "files<<EOF"
+            echo "$FILES"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Exécuter le traitement des fichiers data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python kafka/fileReadWrite.py "Fichier ajouté XXXX"
+        run: |
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            echo "Traitement de : $file"
+            python kafka/fileReadWrite.py "$file"
+          done <<< "${{ steps.changes.outputs.files }}"
+
       # 4. Enregistrer les fichiers dans GitHub
       - name: Commit and push files
         run: |
