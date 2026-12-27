@@ -32,6 +32,6 @@ jobs:
           git add data/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Ajout automatique des fichiers"
+            git commit -m "Ajout automatique des fichiers XXXX"
             git push
           fi
