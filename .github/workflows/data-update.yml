@@ -22,7 +22,7 @@ jobs:
       - name: Exécuter le traitement des fichiers data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python kafka/fileReadWrite.py
+        run: python kafka/fileReadWrite.py "Fichier ajouté"
       # 4. Enregistrer les fichiers dans GitHub
       - name: Commit and push files
         run: |
