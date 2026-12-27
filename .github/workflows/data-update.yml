@@ -1,0 +1,25 @@
+name: Traitement dossier data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/**"
+
+jobs:
+  process-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python et dépendances
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Exécuter le traitement des fichiers data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python kafka/fileReadWrite.py
