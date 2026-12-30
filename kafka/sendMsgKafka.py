@@ -18,7 +18,7 @@ print("Chemin absolu :", CA_CERT.resolve())
 
 fichier_ajoute = ""
 if len(sys.argv) >= 2:
-    param1 = sys.argv[1]
+    fichier_ajoute = sys.argv[1]
 
 TOPIC_NAME = "urgences.raw"
 
@@ -81,7 +81,7 @@ def publish_emergency_event(filename:str, filePath: str) -> None:
 
 
 if __name__ == "__main__":
-    fichier_ajoute = "data/sortie-2026-12-27.txt"
+    #fichier_ajoute = "data/sortie-2026-12-27.txt"
     filename = os.path.basename(fichier_ajoute)
     print (filename)
     publish_emergency_event(filename, fichier_ajoute)
